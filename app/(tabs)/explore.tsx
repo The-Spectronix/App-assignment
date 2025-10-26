@@ -1,112 +1,159 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import CartItem from '../../components/CartItem';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+const  TabTwoScreen = () => {
 
-export default function TabTwoScreen() {
+const router = useRouter();
+
+  const [cart, setCart] = useState([
+    {
+      id: 1,
+      name: 'iPhone 16 Pro',
+      price: '$750',
+      quantity: 1,
+      image: 'https://imgs.search.brave.com/dq613otzL3tVLgj4qRIGjhKi5ZjnTq9F5g6CKwNBCWc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pYm94/LmNvLmlkL19uZXh0/L2ltYWdlP3VybD1o/dHRwczovL2NkbnBy/by5lcmFzcGFjZS5j/b20vbWVkaWEvY2F0/YWxvZy9wcm9kdWN0/L2EvcC9hcHBsZV9p/cGhvbmVfMTVfcHJv/X21heF9uYXR1cmFs/X3RpdGFuaXVtXzFf/MV8yLmpwZyZ3PTM4/NDAmcT00NQ',
+    },
+    {
+      id: 2,
+      name: 'Pixel 9 Pro',
+      price: '$750',
+      quantity: 1,
+      image: 'https://imgs.search.brave.com/0sHZilX-BHxa-X5YwXOhoF1DLo_9j0kkIsug3puRm_M/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly92c3By/b2QudmlqYXlzYWxl/cy5jb20vbWVkaWEv/Y2F0YWxvZy9wcm9k/dWN0L2cvby9nb29n/bGUtcGl4ZWwtOS1w/cm8tcG9yY2VsYWlu/XzFfLmpwZz9vcHRp/bWl6ZT1tZWRpdW0m/Zml0PWJvdW5kcyZo/ZWlnaHQ9NTAwJndp/ZHRoPTUwMA',
+    },
+    {
+      id: 3,
+      name: 'Vivo X100',
+      price: '$750',
+      quantity: 1,
+      image: 'https://imgs.search.brave.com/u9MCZ_WLGHAiK_U1gaXfvJBZ8naIcT8YHM0r1ycv9yE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NDFwbWw3ODBCb0wu/anBn',
+    },
+    {
+      id: 4,
+      name: 'Iqoo 15',
+      price: '$850',
+      quantity: 1,
+      image: 'https://imgs.search.brave.com/NElaq4E9qou3ivu3eySeqLiQf9fLALF18cNpNOcwauk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/OTEtaW1nLmNvbS9n/YWxsZXJ5X2ltYWdl/c191cGxvYWRzL2Iv/Mi9iMmRiZjRjOWU4/M2RlZDRiYzVhOGRj/ZjNhNGM1MTk2YTcz/ZTJmMjM3LmpwZz90/cg',
+    },
+  ]);
+
+  const increaseQty = (id) => {
+    setCart((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+      )
+    );
+  };
+
+  const decreaseQty = (id) => {
+    setCart((prev) =>
+      prev.map((item) =>
+        item.id === id && item.quantity > 1
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
+    );
+  };
+
+  const total = cart.reduce(
+  (sum, item) => sum + parseFloat(item.price.replace('$', '')) * item.quantity,
+  0
+);
+
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <View style={styles.container}>
+      <View style={styles.headerContainer}>
+
+         <TouchableOpacity onPress={() => router.back()} >
+          <Ionicons name="arrow-back" size={22} color="#fff" />
+        </TouchableOpacity>
+      <Text style={styles.header}>My cart</Text>
+      <Text></Text>
+      </View>
+
+      <FlatList
+        data={cart}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <CartItem
+            item={item}
+            onIncrease={() => increaseQty(item.id)}
+            onDecrease={() => decreaseQty(item.id)}
+          />
+        )}
+        contentContainerStyle={{ paddingHorizontal: 16 }}
+      />
+
+      <View style={styles.totalContainer}>
+        <Text style={styles.totalText}>Total</Text>
+        <Text style={styles.totalAmount}>${total}</Text>
+      </View>
+
+      <TouchableOpacity style={styles.payButton}>
+        <Text style={styles.payButtonText}>PAY NOW</Text>
+      </TouchableOpacity>
+    </View>
   );
-}
+};
+
+export default TabTwoScreen;
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+    paddingTop: 20,
+    paddingBottom: 10
   },
-  titleContainer: {
+  headerContainer: {
+    display: 'flex',
+    alignContent: 'center',
+    justifyContent: 'space-between',
     flexDirection: 'row',
-    gap: 8,
+    marginRight: 16,
+    marginLeft: 16,
+  },
+  header: {
+    color: '#F1F5F9',
+    fontSize: 20,
+    fontWeight: '700',
+    marginBottom: 40,
+    textAlign: 'center'
+  },
+  totalContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: '#1E293B',
+    marginHorizontal: 16,
+    borderRadius: 10,
+    padding: 16,
+    marginTop: 10,
+  },
+  totalText: {
+    color: '#CBD5E1',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  totalAmount: {
+    color: '#F8FAFC',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  payButton: {
+    backgroundColor: '#2563EB',
+    marginHorizontal: 16,
+    borderRadius: 10,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  payButtonText: {
+    color: '#F8FAFC',
+    fontWeight: '700',
+    fontSize: 16,
   },
 });
